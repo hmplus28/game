@@ -1,38 +1,44 @@
-# Ludo Arena
+# Ludo Arena — Multiplayer RTL Persian Ludo | منچ رقابتی آنلاین
 
-Ludo Arena یک تجربهٔ منچ رقابتی با رابط فارسی راست‌به‌چپ است. رابط کاربری با React، TypeScript و Tailwind ساخته شده و سرویس Django جداگانه، APIهای اولیهٔ تاس، ثبت حرکت و وضعیت اتاق را ارائه می‌دهد.
+> A competitive, mobile-friendly **RTL Persian Ludo (منچ)** web game built with **React**, **TypeScript**, and **Tailwind CSS**, paired with a **Django REST API** backend for dice rolls, move validation, and game room state.
 
-## قابلیت‌های اصلی
+[![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)]()
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)]()
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)]()
+[![Django](https://img.shields.io/badge/Django-092E20?style=for-the-badge&logo=django&logoColor=white)]()
 
-| بخش | وضعیت |
-| --- | --- |
-| داشبورد و صفحات گیمینگ RTL | آماده |
-| تاس با انیمیشن پرتاب و توقف | آماده |
-| حرکت مرحله‌ای و هایلایت مسیر مهره | آماده |
-| چیدمان واکنش‌گرا برای دسکتاپ، تبلت و موبایل | آماده |
-| Django API برای تاس، حرکت و اتاق بازی | آماده |
-| اتاق WebSocket برای بازی آنلاین دونفره | آمادهٔ استقرار ASGI |
-| منچ کلاسیک و مار و پله با تمرین ربات | آماده |
-| حالت چندنفرهٔ هم‌زمان و احراز هویت عملیاتی | مرحلهٔ بعد |
+---
 
-## اجرای رابط کاربری
+## English Overview
 
+**Ludo Arena** brings the classic Ludo board game to the web with full right-to-left (RTL) Persian UI polish, responsive board rendering, and modular client/server architecture.
+
+### Architecture & Features
+| Layer | Stack | Responsibilities |
+|-------|-------|------------------|
+| **Frontend (`client/`)** | React, TypeScript, Tailwind CSS | Interactive RTL Ludo board, animations, dice UI, room lobby |
+| **Backend (`django_backend/`)** | Python, Django, DRF | Dice roll endpoints, move validation, room & turn state |
+| **Shared (`shared/`)** | TypeScript | Shared game types and board constants |
+
+### Quick Start
 ```bash
+git clone https://github.com/hmplus28/game.git
+cd game
 pnpm install
 pnpm dev
 ```
 
-## اجرای API جنگو
+---
 
-```bash
-cd django_backend
-python3 -m pip install -r requirements.txt
-python3 manage.py migrate
-python3 manage.py runserver
-```
+## معرفی فارسی — بازی منچ رقابتی Ludo Arena
 
-برای اتصال رابط به سرویس Django، متغیر محیطی `VITE_DJANGO_API_URL` را برابر URL ریشهٔ API قرار دهید. بدون این مقدار، رابط برای پیش‌نمایش بصری از رفتار محلی استفاده می‌کند.
+**Ludo Arena** یک تجربه مدرن و رقابتی از بازی کلاسیک **منچ** با رابط کاربری کاملاً فارسی و راست‌به‌چپ (RTL) است. فرانت‌اند با **React + TypeScript + Tailwind CSS** و سرویس بک‌اند آن با **Django** پیاده‌سازی شده است.
 
-برای اتاق آنلاین، `VITE_DJANGO_WS_URL` را با آدرس پایهٔ WebSocket Django (برای نمونه `wss://api.example.com`) تنظیم کنید. این بخش به سرویس ASGI پایدار و لایهٔ Redis در محیط عملیاتی نیاز دارد.
+### امکانات و ساختار پروژه
+- **تخته تعاملی و انیمیشن‌های روان:** رابط کاربری واکنش‌گرا و مناسب موبایل و دسکتاپ.
+- **سرویس بک‌اند Django:** مدیریت اتاق‌های بازی، پرتاب تاس، ثبت حرکت‌ها و وضعیت نوبت بازیکنان.
+- **تایپ‌اسکریپت یکپارچه:** اشتراک‌گذاری مدل‌ها و قوانین بازی بین کلاینت و سرور.
 
-> برای محصول عملیاتی، کلید محرمانه، میزبان‌های مجاز، CORS محدود، پایگاه دادهٔ پایدار، احراز هویت و کانال بلادرنگ باید با متغیرهای محیطی و زیرساخت مناسب پیکربندی شوند.
+---
+
+**Author / توسعه‌دهنده:** [Hamidreza Mehrabadi](https://hamidrezamehrabadi.ir/)
